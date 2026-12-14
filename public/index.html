@@ -56,7 +56,7 @@ body.locked main,body.locked .bar{display:none}
 section{display:grid;gap:22px}
 .hero{gap:26px;padding-top:24px}
 .lede{font-size:clamp(19px,2.4vw,22px);line-height:1.5;color:var(--bone-2)}
-.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:8px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:8px}
 .spec{background:var(--night-2);padding:22px;display:grid;gap:6px}
 .spec .n{font:500 clamp(30px,4vw,40px)/1 var(--display);color:var(--bone)}
 .spec .n small{font-size:.5em;color:var(--brass);margin-left:4px}
@@ -107,11 +107,12 @@ section{display:grid;gap:22px}
 .road p{color:var(--bone-2);font-size:15px}
 footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padding-top:24px}
 
-@media (max-width:640px){
+@media (max-width:720px){
   .voice{grid-template-columns:auto 1fr;padding:18px}
   .voice .pick{grid-column:1/-1;justify-self:stretch;text-align:center}
   .road div{grid-template-columns:1fr;gap:4px}
   .hide-sm{display:none}
+  .specs{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
