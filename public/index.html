@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Alford · Prepared for Todd</title>
+<meta name="description" content="Bringing Alford to life. Decisions for Todd.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Alford pitch. Zero em dashes in this file. */
+:root{
+  --night:#0C0D0F; --night-2:#14161A; --night-3:#1C1F24; --line:#2A2E35;
+  --bone:#F2ECDF; --bone-2:#B9B2A4; --steel:#7D786E;
+  --brass:#C9A45C; --brass-2:#E3C98F; --ember:#B4421A;
+  --display:'Fraunces',Georgia,serif; --body:'Geist',ui-sans-serif,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--bone);font:400 17px/1.6 var(--body);
+  background-image:radial-gradient(80vw 60vh at 85% -10%,rgba(201,164,92,.10),transparent 70%),radial-gradient(60vw 50vh at 0 110%,rgba(180,66,26,.07),transparent 70%);background-attachment:fixed;min-height:100vh}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,68px);letter-spacing:-.02em}
+h1 em,h2 em{color:var(--brass);font-style:italic}
+h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.01em}
+h3{font-size:22px}
+p{margin:0;max-width:66ch}
+.lab{font:500 12px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--steel)}
+.lab b{color:var(--brass);font-weight:500}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+/* Gate */
+#gate{position:fixed;inset:0;display:grid;place-items:center;padding:24px;z-index:50;background:var(--night)}
+#gate .card{width:min(420px,100%);display:grid;gap:22px;text-align:center}
+.crest{width:64px;height:64px;margin:0 auto;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;font:500 26px/1 var(--display);color:var(--brass);font-style:italic}
+#gate p{color:var(--bone-2);margin:0 auto}
+#gate form{display:grid;gap:12px}
+#gate input{background:var(--night-2);border:1px solid var(--line);border-radius:10px;padding:15px 16px;text-align:center;letter-spacing:.25em;text-transform:uppercase;font-family:var(--mono);font-size:18px}
+#gate input:focus{border-color:var(--brass);outline:none}
+.btn{appearance:none;border:0;border-radius:10px;background:var(--brass);color:var(--night);font-weight:600;padding:15px 22px;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--brass-2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+#gate .err{color:#E07A5F;font-size:14px;min-height:20px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+body.locked main,body.locked .bar{display:none}
+
+/* Page */
+.bar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;gap:12px;padding:12px max(18px,env(safe-area-inset-left,0px));background:rgba(12,13,15,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:960px;margin:0 auto;padding:56px max(18px,env(safe-area-inset-left,0px)) 96px;display:grid;gap:96px}
+.wrap>*{min-width:0}
+section{display:grid;gap:22px}
+.hero{gap:26px;padding-top:24px}
+.lede{font-size:clamp(19px,2.4vw,22px);line-height:1.5;color:var(--bone-2)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:8px}
+.spec{background:var(--night-2);padding:22px;display:grid;gap:6px}
+.spec .n{font:500 clamp(30px,4vw,40px)/1 var(--display);color:var(--bone)}
+.spec .n small{font-size:.5em;color:var(--brass);margin-left:4px}
+.spec p{font-size:14.5px;color:var(--bone-2)}
+.note{font-size:15px;color:var(--steel)}
+
+.dec-head{display:grid;gap:14px}
+.script{background:var(--night-2);border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:12px;padding:22px 24px;display:grid;gap:10px}
+.script q{font:400 italic clamp(17px,2vw,19px)/1.6 var(--display);color:var(--bone);quotes:none}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}
+.how li{list-style:none;display:flex;gap:12px;font-size:15px;color:var(--bone-2)}
+.how li::before{counter-increment:s;content:counter(s);flex:0 0 26px;height:26px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;font:500 12px/1 var(--mono);color:var(--brass)}
+.how{padding:0;margin:0}
+
+.voices{display:grid;gap:14px}
+.voice{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--night-2);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .2s,background .2s}
+.voice:hover{border-color:#3a3f47}
+.voice.chosen{border-color:var(--brass);background:linear-gradient(0deg,rgba(201,164,92,.07),rgba(201,164,92,.07)),var(--night-2)}
+.play{width:54px;height:54px;border-radius:50%;border:1px solid var(--brass);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--brass);transition:background .2s}
+.play:hover{background:rgba(201,164,92,.12)}
+.play svg{width:18px;height:18px}
+.voice.playing .play{background:var(--brass);color:var(--night)}
+.vmeta{display:grid;gap:4px;min-width:0}
+.vmeta .tags{font:500 11.5px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--brass)}
+.vmeta p{font-size:15px;color:var(--bone-2)}
+.prog{height:2px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--brass)}
+.pick{appearance:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:10px 16px;cursor:pointer;font-size:14px;font-weight:500;white-space:nowrap;color:var(--bone-2)}
+.pick:hover{border-color:var(--brass);color:var(--bone)}
+.voice.chosen .pick{background:var(--brass);border-color:var(--brass);color:var(--night)}
+
+.own{display:grid;gap:14px;background:var(--night-2);border:1px dashed #3a3f47;border-radius:14px;padding:24px}
+.own textarea{width:100%;min-height:130px;resize:vertical;background:var(--night);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.55}
+.own textarea:focus{border-color:var(--brass);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{appearance:none;background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--bone-2);cursor:pointer}
+.chips button:hover{border-color:var(--brass);color:var(--bone)}
+
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.send .status{font-size:15px;color:var(--bone-2)}
+.done{display:none;border:1px solid var(--brass);border-radius:14px;padding:22px 24px;gap:8px}
+.done.show{display:grid}
+
+.road{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.road div{background:var(--night-2);padding:18px 22px;display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center}
+.road .st{font:500 11.5px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--steel)}
+.road .st.now{color:var(--brass)}
+.road p{color:var(--bone-2);font-size:15px}
+footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padding-top:24px}
+
+@media (max-width:640px){
+  .voice{grid-template-columns:auto 1fr;padding:18px}
+  .voice .pick{grid-column:1/-1;justify-self:stretch;text-align:center}
+  .road div{grid-template-columns:1fr;gap:4px}
+  .hide-sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate" role="dialog" aria-labelledby="gate-h">
+  <div class="card">
+    <div class="crest" aria-hidden="true">A</div>
+    <div class="lab">Private · Prepared for Todd</div>
+    <h2 id="gate-h">Alford is <em>expecting you.</em></h2>
+    <p>Enter your access code to continue.</p>
+    <form id="gate-form" autocomplete="off">
+      <label for="code" class="lab" style="position:absolute;left:-9999px">Access code</label>
+      <input id="code" name="code" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="Access code" required>
+      <button class="btn" type="submit">Enter</button>
+      <div class="err" id="gate-err" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
+<div class="bar">
+  <span class="lab"><b>Alford</b><span class="hide-sm"> · Bringing him to life</span></span>
+  <span class="lab">Prepared for Todd</span>
+</div>
+
+<main class="wrap">
+
+  <header class="hero">
+    <span class="lab">Decision log · December 2026</span>
+    <h1>Todd, Alford is almost <em>ready to be introduced.</em></h1>
+    <p class="lede">Alford is the assistant that will run in your house, keep watch over your mail, your calendar and your systems, and talk to you every day. Before he says a word, a few things are yours to decide. This page is where you decide them, one at a time.</p>
+    <div class="specs" aria-label="Alford's hardware">
+      <div class="spec"><span class="lab">Memory for thinking</span><span class="n">64<small>GB</small></span><p>Graphics memory, split across two GPUs. Enough to run a capable AI model in the house.</p></div>
+      <div class="spec"><span class="lab">Working storage</span><span class="n">2<small>TB</small></span><p>Fast SSD inside Alford for the models, his memory, and the day's work.</p></div>
+      <div class="spec"><span class="lab">The archive</span><span class="n">24<small>TB</small></span><p>The Synology. Long-term storage and backups, on your own network.</p></div>
+    </div>
+  </header>
+
+  <section id="voice" aria-labelledby="voice-h">
+    <div class="dec-head">
+      <span class="lab"><b>Decision 01</b> · His voice</span>
+      <h2 id="voice-h">This is who will be talking to you <em>every day.</em></h2>
+      <p class="lede">So it is worth spending a few minutes on. Each voice below reads the same short morning greeting, so the only thing that changes is the voice. Listen to all five, then pick the one that sounds like Alford to you.</p>
+    </div>
+
+    <ol class="how">
+      <li>Press play on each voice. They are about 25 seconds.</li>
+      <li>Pick the one that feels right. You can change your mind.</li>
+      <li>None of them? Describe what you hear in your head at the bottom.</li>
+    </ol>
+
+    <div class="script">
+      <span class="lab">The script every voice reads</span>
+      <q>Good morning, Todd. Alford here. It is six forty, the coffee is on, and the Synology finished last night's backup without complaint. You have three meetings today. The first is at nine, and I have pulled the notes you will want. One small thing: the north gate camera dropped offline at two a.m. I restarted it, and it is behaving. Shall I read you the headlines, or would you prefer a quiet start?</q>
+    </div>
+
+    <div class="voices" id="voices"></div>
+
+    <div class="own">
+      <span class="lab"><b>Or</b> · Describe the voice you envision</span>
+      <h3>Not quite any of these?</h3>
+      <p class="note">Tell us what you hear. Accent, age, pace, how formal, how much humor. "Like the butler, but warmer and a little younger" is perfect. Tap a phrase to add it.</p>
+      <div class="chips" id="chips"></div>
+      <textarea id="desc" placeholder="Describe Alford's voice in your own words..."></textarea>
+    </div>
+
+    <div class="send">
+      <button class="btn" id="submit" disabled>Send my choice</button>
+      <span class="status" id="status">Pick a voice or describe one to continue.</span>
+    </div>
+    <div class="done" id="done" role="status">
+      <span class="lab"><b>Received</b></span>
+      <h3>Thank you, Todd.</h3>
+      <p class="note" id="done-msg">Your choice is in. We will tune the voice and play you the final version before Alford goes live.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="road-h">
+    <span class="lab">What comes next</span>
+    <h2 id="road-h">One decision at a time.</h2>
+    <p class="lede">New decisions will appear here as we build. Same code, same page.</p>
+    <div class="road">
+      <div><span class="st now">01 · Now</span><h3>His voice</h3><span class="lab">Open</span></div>
+      <div><span class="st">02 · Soon</span><p>More decisions are being prepared.</p><span class="lab">Coming</span></div>
+    </div>
+  </section>
+
+  <footer>Alford · Private page for Todd. Please do not share the access code.</footer>
+</main>
+
+<script>
+(()=>{
+  // Access code is checked by hash. Change CODE_HASH to rotate the code.
+  const CODE_HASH='8a4b863c4653600f4dfb0b323f372bf8e17eb7bc12beadcc9c69fa42dad481a2';
+  const KEY='alford-unlocked';
+  const gate=document.getElementById('gate'),form=document.getElementById('gate-form'),input=document.getElementById('code'),err=document.getElementById('gate-err');
+  async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  function unlock(){document.body.classList.remove('locked');gate.remove()}
+  if(sessionStorage.getItem(KEY)===CODE_HASH)unlock(); else input.focus();
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const h=await sha(input.value.trim().toUpperCase());
+    if(h===CODE_HASH){sessionStorage.setItem(KEY,h);unlock();scrollTo(0,0)}
+    else{err.textContent='That code is not right. Try again.';form.classList.remove('shake');void form.offsetWidth;form.classList.add('shake');input.select()}
+  });
+
+  const VOICES=[
+    {id:'butler',name:'The Butler',tags:'British · Formal · Middle-aged',desc:'The Wayne Manor kind. Formal, loyal, unflappable. The man who has kept the house running for thirty years and would never mention it.'},
+    {id:'assistant',name:'The Assistant',tags:'Crisp · Precise · Dry wit',desc:'The Jarvis kind. A composed AI voice, clean and exact, that sounds the same in a crisis as it does on a quiet Sunday.'},
+    {id:'elder',name:'The Elder',tags:'British · Deep · Older',desc:'Rich and slow, with a little grain. Grandfatherly gravitas. The voice you trust when the news is not good.'},
+    {id:'anchor',name:'The Anchor',tags:'American · Warm baritone',desc:'Newsroom calm with no accent to get used to. Warm, plain-spoken, easy to listen to first thing in the morning.'},
+    {id:'night',name:'The Night Watch',tags:'American · Deep · Gravelly',desc:'Lower, darker, quieter. A little Gotham after midnight. Says less, and makes it count.'}
+  ];
+  const wrap=document.getElementById('voices');
+  const playIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  const pauseIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
+  let current=null,chosen=null;
+  VOICES.forEach((v,i)=>{
+    const el=document.createElement('article');el.className='voice';el.dataset.id=v.id;
+    el.innerHTML=`<button class="play" aria-label="Play ${v.name}">${playIcon}</button>
+      <div class="vmeta"><span class="tags">0${i+1} · ${v.tags}</span><h3>${v.name}</h3><p>${v.desc}</p><div class="prog"><i></i></div></div>
+      <button class="pick" aria-pressed="false">Choose this voice</button>`;
+    const audio=new Audio('voices/'+v.id+'.mp3');audio.preload='none';
+    const btn=el.querySelector('.play'),bar=el.querySelector('.prog i');
+    audio.addEventListener('timeupdate',()=>{bar.style.width=(audio.currentTime/audio.duration*100||0)+'%'});
+    audio.addEventListener('ended',()=>{el.classList.remove('playing');btn.innerHTML=playIcon;current=null});
+    btn.addEventListener('click',()=>{
+      if(current&&current.audio!==audio){current.audio.pause();current.el.classList.remove('playing');current.btn.innerHTML=playIcon}
+      if(audio.paused){audio.play();el.classList.add('playing');btn.innerHTML=pauseIcon;btn.setAttribute('aria-label','Pause '+v.name);current={audio,el,btn}}
+      else{audio.pause();el.classList.remove('playing');btn.innerHTML=playIcon;btn.setAttribute('aria-label','Play '+v.name);current=null}
+    });
+    el.querySelector('.pick').addEventListener('click',()=>{
+      chosen=chosen===v.id?null:v.id;
+      document.querySelectorAll('.voice').forEach(x=>{const on=x.dataset.id===chosen;x.classList.toggle('chosen',on);const p=x.querySelector('.pick');p.textContent=on?'Chosen':'Choose this voice';p.setAttribute('aria-pressed',on)});
+      update();
+    });
+    wrap.appendChild(el);
+  });
+
+  const desc=document.getElementById('desc'),submit=document.getElementById('submit'),status=document.getElementById('status');
+  ['British','American','Warmer','More formal','Younger','Older','Deeper','A touch of humor','Slower','Calm, never peppy'].forEach(t=>{
+    const b=document.createElement('button');b.type='button';b.textContent=t;
+    b.onclick=()=>{desc.value=(desc.value.trim()?desc.value.trim().replace(/[.,]?$/,', '):'')+t.toLowerCase();desc.focus();update()};
+    document.getElementById('chips').appendChild(b);
+  });
+  desc.addEventListener('input',update);
+  function update(){
+    const d=desc.value.trim(),v=VOICES.find(x=>x.id===chosen);
+    submit.disabled=!v&&!d;
+    status.textContent=v?(d?`${v.name}, with your notes.`:`${v.name} selected.`):(d?'Your own description.':'Pick a voice or describe one to continue.');
+  }
+  submit.addEventListener('click',async()=>{
+    const v=VOICES.find(x=>x.id===chosen);
+    const payload={decision:'voice',choice:v?v.name:'Own description',voiceId:v?v.id:null,description:desc.value.trim(),at:new Date().toISOString()};
+    submit.disabled=true;submit.textContent='Sending...';
+    let ok=false;
+    try{const r=await fetch('/api/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});ok=r.ok}catch(e){}
+    localStorage.setItem('alford-decision-voice',JSON.stringify(payload));
+    document.getElementById('done').classList.add('show');
+    document.getElementById('done-msg').textContent=(v?`You chose ${v.name}. `:'We have your description. ')+(ok?'We will tune the voice and play you the final version before Alford goes live.':'Saved on this device. (Demo mode: the send to Jessi is switched on when the page goes live.)');
+    submit.textContent='Sent';
+  });
+})();
+</script>
+</body>
+</html>
