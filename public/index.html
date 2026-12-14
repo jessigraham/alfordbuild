@@ -157,10 +157,11 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
       <span class="lab"><b>Decision 01</b> · His voice</span>
       <h2 id="voice-h">This is who will be talking to you <em>every day.</em></h2>
       <p class="lede">So it is worth spending a few minutes on. Each voice below reads the same short morning greeting, so the only thing that changes is the voice. Listen to all five, then pick the one that sounds like Alford to you.</p>
+      <p class="note">Every one of these voices is made on your PC, by Alford himself. Nothing he says to you is sent to an outside company to be spoken.</p>
     </div>
 
     <ol class="how">
-      <li>Press play on each voice. They are about 25 seconds.</li>
+      <li>Press play on each voice. They are about 35 seconds.</li>
       <li>Pick the one that feels right. You can change your mind.</li>
       <li>None of them? Describe what you hear in your head at the bottom.</li>
     </ol>
@@ -175,7 +176,7 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
     <div class="own">
       <span class="lab"><b>Or</b> · Describe the voice you envision</span>
       <h3>Not quite any of these?</h3>
-      <p class="note">Tell us what you hear. Accent, age, pace, how formal, how much humor. "Like the butler, but warmer and a little younger" is perfect. Tap a phrase to add it.</p>
+      <p class="note">Tell us what you hear. Accent, age, pace, how formal, how much humor. "Like the butler, but warmer and a little younger" is perfect. Two voices can be blended and the pace set exactly, so a description goes a long way. Tap a phrase to add it.</p>
       <div class="chips" id="chips"></div>
       <textarea id="desc" placeholder="Describe Alford's voice in your own words..."></textarea>
     </div>
@@ -221,11 +222,11 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
   });
 
   const VOICES=[
-    {id:'butler',name:'The Butler',tags:'British · Formal · Middle-aged',desc:'The Wayne Manor kind. Formal, loyal, unflappable. The man who has kept the house running for thirty years and would never mention it.'},
-    {id:'assistant',name:'The Assistant',tags:'Crisp · Precise · Dry wit',desc:'The Jarvis kind. A composed AI voice, clean and exact, that sounds the same in a crisis as it does on a quiet Sunday.'},
-    {id:'elder',name:'The Elder',tags:'British · Deep · Older',desc:'Rich and slow, with a little grain. Grandfatherly gravitas. The voice you trust when the news is not good.'},
-    {id:'anchor',name:'The Anchor',tags:'American · Warm baritone',desc:'Newsroom calm with no accent to get used to. Warm, plain-spoken, easy to listen to first thing in the morning.'},
-    {id:'night',name:'The Night Watch',tags:'American · Deep · Gravelly',desc:'Lower, darker, quieter. A little Gotham after midnight. Says less, and makes it count.'}
+    {id:'butler',k:'bm_george',name:'The Butler',tags:'British · Formal · Measured',desc:'The Wayne Manor kind. Formal, loyal, unflappable. The man who has kept the house running for thirty years and would never mention it.'},
+    {id:'assistant',k:'bm_fable',name:'The Assistant',tags:'British · Crisp · Brisk',desc:'The Jarvis kind. Composed, clean and exact, at a natural clip. Sounds the same in a crisis as it does on a quiet Sunday.'},
+    {id:'elder',k:'bm_lewis',name:'The Elder',tags:'British · Unhurried',desc:'The slowest of the five. Grandfatherly and steady. The voice you trust when the news is not good.'},
+    {id:'anchor',k:'am_michael',name:'The Anchor',tags:'American · Warm · Steady',desc:'Newsroom calm with no accent to get used to. Warm, plain-spoken, easy to listen to first thing in the morning.'},
+    {id:'night',k:'am_fenrir',name:'The Night Watch',tags:'American · Low · Slow',desc:'Lower, slower, quieter. A little Gotham after midnight. Says less, and makes it count.'}
   ];
   const wrap=document.getElementById('voices');
   const playIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
@@ -236,7 +237,7 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
     el.innerHTML=`<button class="play" aria-label="Play ${v.name}">${playIcon}</button>
       <div class="vmeta"><span class="tags">0${i+1} · ${v.tags}</span><h3>${v.name}</h3><p>${v.desc}</p><div class="prog"><i></i></div></div>
       <button class="pick" aria-pressed="false">Choose this voice</button>`;
-    const audio=new Audio('voices/'+v.id+'.mp3');audio.preload='none';
+    const audio=new Audio('voices/'+v.id+'.m4a');audio.preload='none';
     const btn=el.querySelector('.play'),bar=el.querySelector('.prog i');
     audio.addEventListener('timeupdate',()=>{bar.style.width=(audio.currentTime/audio.duration*100||0)+'%'});
     audio.addEventListener('ended',()=>{el.classList.remove('playing');btn.innerHTML=playIcon;current=null});
@@ -267,7 +268,7 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
   }
   submit.addEventListener('click',async()=>{
     const v=VOICES.find(x=>x.id===chosen);
-    const payload={decision:'voice',choice:v?v.name:'Own description',voiceId:v?v.id:null,description:desc.value.trim(),at:new Date().toISOString()};
+    const payload={decision:'voice',choice:v?v.name:'Own description',voiceId:v?v.id+' (Kokoro '+v.k+')':null,description:desc.value.trim(),at:new Date().toISOString()};
     submit.disabled=true;submit.textContent='Sending...';
     let ok=false;
     try{const r=await fetch('/api/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});ok=r.ok}catch(e){}
