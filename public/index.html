@@ -89,8 +89,6 @@ section{display:grid;gap:22px}
 .voice.chosen .pick{background:var(--brass);border-color:var(--brass);color:var(--night)}
 
 .own{display:grid;gap:14px;background:var(--night-2);border:1px dashed #3a3f47;border-radius:14px;padding:24px}
-.own textarea{width:100%;min-height:130px;resize:vertical;background:var(--night);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.55}
-.own textarea:focus{border-color:var(--brass);outline:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{appearance:none;background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;color:var(--bone-2);cursor:pointer}
 .chips button:hover{border-color:var(--brass);color:var(--bone)}
@@ -107,7 +105,62 @@ section{display:grid;gap:22px}
 .road p{color:var(--bone-2);font-size:15px}
 footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padding-top:24px}
 
+/* Steps */
+.steps{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stp{flex:1 1 200px;appearance:none;border:0;text-align:left;background:var(--night-2);padding:18px 20px;display:grid;gap:6px;align-content:start;cursor:pointer;transition:background .2s}
+.stp:hover{background:var(--night-3)}
+.stp[aria-current="step"]{background:linear-gradient(0deg,rgba(201,164,92,.08),rgba(201,164,92,.08)),var(--night-2);box-shadow:inset 0 -2px 0 var(--brass)}
+.stp p{font-size:14px;color:var(--bone-2)}
+.stp.done .lab,.stp.now .lab{color:var(--brass)}
+.stp.soon{cursor:default;opacity:.6}
+.stp.soon:hover{background:var(--night-2)}
+.step[hidden]{display:none}
+.step{scroll-margin-top:70px}
+.banner{display:flex;gap:12px;align-items:center;border:1px solid var(--brass);border-radius:12px;padding:14px 18px;font-size:15px;color:var(--bone)}
+.banner[hidden]{display:none}
+.tick{flex:0 0 28px;height:28px;border-radius:50%;background:var(--brass);color:var(--night);display:grid;place-items:center}
+.tick svg{width:15px;height:15px}
+
+/* Completion pop-up */
+.modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(6,7,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .25s ease}
+.modal[hidden]{display:none}
+.mcard{width:min(460px,100%);background:var(--night-2);border:1px solid var(--brass);border-radius:18px;padding:32px 28px;display:grid;gap:14px;text-align:center;justify-items:center;animation:rise .3s ease}
+.mcard .tick{width:56px;height:56px;flex:none}
+.mcard .tick svg{width:26px;height:26px}
+.mcard p{color:var(--bone-2)}
+.mact{display:grid;gap:6px;width:100%;margin-top:8px}
+.linkbtn{appearance:none;background:none;border:0;color:var(--bone-2);font-size:14.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px}
+.linkbtn:hover{color:var(--bone)}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+
+/* Intake questions */
+.example{background:var(--night-2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.example>.lab{display:block;padding:14px 20px;border-bottom:1px solid var(--line)}
+.mail{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.mail:last-child{border-bottom:0}
+.mail b{display:block;font-weight:600;font-size:15px}
+.mail span{font-size:14.5px;color:var(--bone-2)}
+.mail.away b,.mail.away div span{color:var(--steel);text-decoration:line-through;text-decoration-color:rgba(125,120,110,.6)}
+.mail .pill{font:500 11px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--brass);color:var(--brass);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.mail .pill.off{border-color:var(--line);color:var(--steel)}
+.q{display:grid;gap:14px;background:var(--night-2);border:1px solid var(--line);border-radius:14px;padding:24px;margin:0;min-width:0}
+.q legend{display:contents}
+.q h3{font-size:21px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:13px 14px;cursor:pointer;background:var(--night);font-size:15px;line-height:1.4;transition:border-color .2s,background .2s}
+.opt:hover{border-color:#3a3f47}
+.opt:has(input:checked){border-color:var(--brass);background:rgba(201,164,92,.08)}
+.opt input{accent-color:var(--brass);width:18px;height:18px;margin:1px 0 0;flex:none}
+.opt small{display:block;color:var(--steel);font-size:13px;margin-top:2px}
+.field{width:100%;min-height:110px;resize:vertical;background:var(--night);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.55}
+.field:focus{border-color:var(--brass);outline:none}
+.intake{display:grid;gap:14px}
+
 @media (max-width:720px){
+  .mail{grid-template-columns:1fr}
+  .mail .pill{justify-self:start}
+
   .voice{grid-template-columns:auto 1fr;padding:18px}
   .voice .pick{grid-column:1/-1;justify-self:stretch;text-align:center}
   .road div{grid-template-columns:1fr;gap:4px}
@@ -144,7 +197,7 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
   <header class="hero">
     <span class="lab">Decision log · December 2026</span>
     <h1>Todd, Alford is almost <em>ready to be introduced.</em></h1>
-    <p class="lede">Alford is the assistant that will run in your house, keep watch over your mail, your calendar and your systems, and talk to you every day. Before he says a word, a few things are yours to decide. This page is where you decide them, one at a time.</p>
+    <p class="lede">Alford is the assistant that will run in your house, keep watch over your mail, your calendar and your systems, and talk to you every day. Before he goes to work, a few things are yours to decide. This page is where you decide them, one step at a time. When something new needs you, it appears here, at this same link with the same code.</p>
     <div class="specs" aria-label="Alford's hardware">
       <div class="spec"><span class="lab">Memory for thinking</span><span class="n">64<small>GB</small></span><p>Graphics memory, split across two GPUs. Enough to run a capable AI model in the house.</p></div>
       <div class="spec"><span class="lab">Working storage</span><span class="n">2<small>TB</small></span><p>Fast SSD inside Alford for the models, his memory, and the day's work.</p></div>
@@ -152,9 +205,15 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
     </div>
   </header>
 
-  <section id="voice" aria-labelledby="voice-h">
+  <section aria-labelledby="steps-h" style="gap:16px">
+    <span class="lab" id="steps-h">Your steps</span>
+    <nav class="steps" id="steps" aria-label="Your steps"></nav>
+  </section>
+
+  <section id="voice" class="step" aria-labelledby="voice-h" hidden>
     <div class="dec-head">
-      <span class="lab"><b>Decision 01</b> · His voice</span>
+      <span class="lab"><b>Step 01</b> · His voice</span>
+      <div class="banner" id="voice-banner" hidden><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="voice-banner-t"></span></div>
       <h2 id="voice-h">This is who will be talking to you <em>every day.</em></h2>
       <p class="lede">So it is worth spending a few minutes on. Each voice below reads the same short morning greeting, so the only thing that changes is the voice. Listen to all five, then pick the one that sounds like Alford to you.</p>
       <p class="note">Every one of these voices is made on your PC, by Alford himself. Nothing he says to you is sent to an outside company to be spoken.</p>
@@ -179,7 +238,7 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
       <h3>Not quite any of these?</h3>
       <p class="note">Tell us what you hear. Accent, age, pace, how formal, how much humor. "Like the butler, but warmer and a little younger" is perfect. Two voices can be blended and the pace set exactly, so a description goes a long way. Tap a phrase to add it.</p>
       <div class="chips" id="chips"></div>
-      <textarea id="desc" placeholder="Describe Alford's voice in your own words..."></textarea>
+      <textarea id="desc" class="field" placeholder="Describe Alford's voice in your own words..."></textarea>
     </div>
 
     <div class="send">
@@ -193,15 +252,128 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
     </div>
   </section>
 
-  <section aria-labelledby="road-h">
-    <span class="lab">What comes next</span>
-    <h2 id="road-h">One decision at a time.</h2>
-    <p class="lede">New decisions will appear here as we build. Same code, same page.</p>
-    <div class="road">
-      <div><span class="st now">01 · Now</span><h3>His voice</h3><span class="lab">Open</span></div>
-      <div><span class="st">02 · Soon</span><p>More decisions are being prepared.</p><span class="lab">Coming</span></div>
+  <section id="email" class="step" aria-labelledby="email-h" hidden>
+    <div class="dec-head">
+      <span class="lab"><b>Step 02</b> · Your inbox</span>
+      <div class="banner" id="email-banner" hidden><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Your answers are in. Thank you.</span></div>
+      <h2 id="email-h">Help us build the inbox <em>you actually want.</em></h2>
+      <p class="lede">We are building an email desk for Alford that sorts your personal inbox for you. What matters stays in front of you, what is on its way gets tracked, and the noise gets out of the way. Before we build it, we want your take on what would help you day to day.</p>
+      <p class="note">There are no wrong answers, and nothing here touches your email. Answer what you like and skip the rest. Your answers save on this device as you go, so you can come back and finish later.</p>
+    </div>
+
+    <div class="example" aria-label="An example">
+      <span class="lab"><b>For example</b> · You order ten things from Pottery Barn</span>
+      <div class="mail"><div><b>Pottery Barn</b><span>Your order has shipped. Arriving Thursday.</span></div><span class="pill">Keep · Track the delivery</span></div>
+      <div class="mail"><div><b>Pottery Barn</b><span>Out for delivery today.</span></div><span class="pill">Keep · Let you know</span></div>
+      <div class="mail away"><div><b>Pottery Barn</b><span>The weekend sale starts now.</span></div><span class="pill off">Out of the way</span></div>
+    </div>
+
+    <form id="email-form" class="intake" novalidate>
+      <fieldset class="q" data-q="Which inbox is the messy one">
+        <legend><span class="lab"><b>01</b></span><h3>Which inbox is the messy one?</h3></legend>
+        <p class="note">Just the kind for now. You will not sign in to anything on this page. Your Kingsview email is a separate conversation with the firm.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="inbox" value="Gmail">Gmail</label>
+          <label class="opt"><input type="checkbox" name="inbox" value="iCloud">iCloud</label>
+          <label class="opt"><input type="checkbox" name="inbox" value="Outlook or Hotmail">Outlook or Hotmail</label>
+          <label class="opt"><input type="checkbox" name="inbox" value="Yahoo">Yahoo</label>
+          <label class="opt"><input type="checkbox" name="inbox" value="Other">Something else</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="Always make it to Todd">
+        <legend><span class="lab"><b>02</b></span><h3>What should always make it to you?</h3></legend>
+        <p class="note">Pick everything you would want to see, even on a busy day.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="keep" value="Order and shipping updates"><span>Order and shipping updates<small>Confirmations, tracking, delays</small></span></label>
+          <label class="opt"><input type="checkbox" name="keep" value="Bills and payments due"><span>Bills and payments due<small>Statements, due dates, autopay notices</small></span></label>
+          <label class="opt"><input type="checkbox" name="keep" value="Bank and card alerts"><span>Bank and card alerts<small>Charges, fraud checks, transfers</small></span></label>
+          <label class="opt"><input type="checkbox" name="keep" value="Travel"><span>Travel<small>Flights, hotels, rental cars, changes</small></span></label>
+          <label class="opt"><input type="checkbox" name="keep" value="Reservations and appointments"><span>Reservations and appointments<small>Dinners, doctors, services</small></span></label>
+          <label class="opt"><input type="checkbox" name="keep" value="Family and school"><span>Family and school<small>Notes home, schedules, events</small></span></label>
+          <label class="opt"><input type="checkbox" name="keep" value="The house"><span>The house<small>Contractors, utilities, HOA, service calls</small></span></label>
+          <label class="opt"><input type="checkbox" name="keep" value="Flying"><span>Flying<small>The aircraft, maintenance, FBOs</small></span></label>
+          <label class="opt"><input type="checkbox" name="keep" value="Receipts and warranties"><span>Receipts and warranties<small>Filed so you can find them later</small></span></label>
+          <label class="opt"><input type="checkbox" name="keep" value="Subscriptions and renewals"><span>Subscriptions and renewals<small>Before they charge you again</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="Store ads and promotions">
+        <legend><span class="lab"><b>03</b></span><h3>Stores you buy from also send ads. What should Alford do with them?</h3></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="ads" value="Move them to a separate folder I can browse"><span>Move them to a folder<small>Out of the inbox, there if you want them</small></span></label>
+          <label class="opt"><input type="radio" name="ads" value="Delete them after a week"><span>Delete them after a week<small>A grace period, then gone</small></span></label>
+          <label class="opt"><input type="radio" name="ads" value="Unsubscribe me, asking first"><span>Unsubscribe me<small>Alford asks you first, store by store</small></span></label>
+          <label class="opt"><input type="radio" name="ads" value="Depends on the store"><span>Depends on the store<small>Tell us which ones below</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="Packages on the way">
+        <legend><span class="lab"><b>04</b></span><h3>For packages on the way, what would help?</h3></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="packages" value="A running list with arrival dates"><span>A running list<small>Everything on its way, with arrival dates</small></span></label>
+          <label class="opt"><input type="radio" name="packages" value="A heads-up the morning it arrives"><span>A morning heads-up<small>"Two boxes arrive today"</small></span></label>
+          <label class="opt"><input type="radio" name="packages" value="Both"><span>Both</span></label>
+          <label class="opt"><input type="radio" name="packages" value="Not needed"><span>Not needed</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="How Alford should tell Todd">
+        <legend><span class="lab"><b>05</b></span><h3>How should Alford tell you about email?</h3></legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="tell" value="In the morning brief"><span>In the morning brief<small>A short rundown with the coffee</small></span></label>
+          <label class="opt"><input type="checkbox" name="tell" value="An evening wrap-up"><span>An evening wrap-up<small>What came in, what is still open</small></span></label>
+          <label class="opt"><input type="checkbox" name="tell" value="A text when something needs me"><span>A text when it matters<small>Only for things that need you</small></span></label>
+          <label class="opt"><input type="checkbox" name="tell" value="Only when I ask"><span>Only when I ask</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-q="Always gets through">
+        <legend><span class="lab"><b>06</b></span><h3>Who should always get through?</h3></legend>
+        <p class="note">People, companies or kinds of email that should never be sorted away.</p>
+        <textarea class="field" name="vip" placeholder="For example: family, the kids' school, my accountant..."></textarea>
+      </fieldset>
+
+      <fieldset class="q" data-q="Never touch or delete">
+        <legend><span class="lab"><b>07</b></span><h3>Anything Alford should never touch?</h3></legend>
+        <p class="note">Senders or kinds of email he should leave exactly where they are, or never delete.</p>
+        <textarea class="field" name="never" placeholder="Leave these alone..."></textarea>
+      </fieldset>
+
+      <fieldset class="q" data-q="What drives Todd crazy today">
+        <legend><span class="lab"><b>08</b></span><h3>What drives you crazy about your inbox today?</h3></legend>
+        <textarea class="field" name="pain" placeholder="The things that waste your time..."></textarea>
+      </fieldset>
+
+      <fieldset class="q" data-q="Wish list">
+        <legend><span class="lab"><b>09</b></span><h3>Anything else you wish it could do?</h3></legend>
+        <textarea class="field" name="wish" placeholder="If Alford could take one thing off your plate..."></textarea>
+      </fieldset>
+
+      <div class="send">
+        <button class="btn" type="submit" id="email-submit" disabled>Send my answers</button>
+        <span class="status" id="email-status">Answer anything above to continue.</span>
+      </div>
+    </form>
+    <div class="done" id="email-done" role="status">
+      <span class="lab"><b>Received</b></span>
+      <h3>Thank you, Todd.</h3>
+      <p class="note" id="email-done-msg">Your answers are in. We will build the email desk around them and show you how it sorts a test inbox before it ever touches yours.</p>
     </div>
   </section>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h" hidden>
+    <div class="mcard">
+      <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span class="lab" id="modal-lab"></span>
+      <h2 id="modal-h"></h2>
+      <p id="modal-p"></p>
+      <div class="mact">
+        <button class="btn" id="modal-next">Next</button>
+        <button class="linkbtn" id="modal-stay"></button>
+      </div>
+    </div>
+  </div>
 
   <footer>Alford · Private page for Todd. Please do not share the access code.</footer>
 </main>
@@ -213,7 +385,8 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
   const KEY='alford-unlocked';
   const gate=document.getElementById('gate'),form=document.getElementById('gate-form'),input=document.getElementById('code'),err=document.getElementById('gate-err');
   async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-  function unlock(){document.body.classList.remove('locked');gate.remove()}
+  let ready=false,unlocked=false;
+  function unlock(){document.body.classList.remove('locked');gate.remove();unlocked=true;if(ready)start()}
   if(sessionStorage.getItem(KEY)===CODE_HASH)unlock(); else input.focus();
   form.addEventListener('submit',async e=>{
     e.preventDefault();
@@ -232,7 +405,11 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
   const wrap=document.getElementById('voices');
   const playIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
   const pauseIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>';
-  let current=null,chosen=null;
+  let current=null,chosen=null,recorded=null;
+  function setChosen(id){
+    chosen=id;
+    document.querySelectorAll('.voice').forEach(x=>{const on=x.dataset.id===chosen;x.classList.toggle('chosen',on);const p=x.querySelector('.pick');p.textContent=on?'Chosen':'Choose this voice';p.setAttribute('aria-pressed',on)});
+  }
   VOICES.forEach((v,i)=>{
     const el=document.createElement('article');el.className='voice';el.dataset.id=v.id;
     el.innerHTML=`<button class="play" aria-label="Play ${v.name}">${playIcon}</button>
@@ -248,8 +425,7 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
       else{audio.pause();el.classList.remove('playing');btn.innerHTML=playIcon;btn.setAttribute('aria-label','Play '+v.name);current=null}
     });
     el.querySelector('.pick').addEventListener('click',()=>{
-      chosen=chosen===v.id?null:v.id;
-      document.querySelectorAll('.voice').forEach(x=>{const on=x.dataset.id===chosen;x.classList.toggle('chosen',on);const p=x.querySelector('.pick');p.textContent=on?'Chosen':'Choose this voice';p.setAttribute('aria-pressed',on)});
+      setChosen(chosen===v.id?null:v.id);
       update();
     });
     wrap.appendChild(el);
@@ -264,8 +440,8 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
   desc.addEventListener('input',update);
   function update(){
     const d=desc.value.trim(),v=VOICES.find(x=>x.id===chosen);
-    submit.disabled=!v&&!d;
-    status.textContent=v?(d?`${v.name}, with your notes.`:`${v.name} selected.`):(d?'Your own description.':'Pick a voice or describe one to continue.');
+    submit.disabled=(!v&&!d)||(recorded&&chosen===recorded&&!d);
+    status.textContent=(recorded&&chosen===recorded&&!d)?'This is your current choice. Pick another to change it.':v?(d?`${v.name}, with your notes.`:`${v.name} selected.`):(d?'Your own description.':'Pick a voice or describe one to continue.');
   }
   submit.addEventListener('click',async()=>{
     const v=VOICES.find(x=>x.id===chosen);
@@ -276,8 +452,119 @@ footer{color:var(--steel);font-size:13.5px;border-top:1px solid var(--line);padd
     localStorage.setItem('alford-decision-voice',JSON.stringify(payload));
     document.getElementById('done').classList.add('show');
     document.getElementById('done-msg').textContent=(v?`You chose ${v.name}. `:'We have your description. ')+(ok?'We will tune the voice and play you the final version before Alford goes live.':'Saved on this device. (Demo mode: the send to Jessi is switched on when the page goes live.)');
-    submit.textContent='Sent';
+    submit.textContent='Sent';recorded=v?v.id:null;
+    voiceState();renderSteps('voice');
+    const nx=STEPS[1];if(nx&&!isDone(nx))setTimeout(()=>openModal(STEPS[0]),900);
   });
+
+  // ---- Steps. To close a step on every device, set done:true (and result) here and push.
+  const STEPS=[
+    {id:'voice',n:'01',title:'His voice',done:true,result:'The Assistant',intake:'Voice intake complete.'},
+    {id:'email',n:'02',title:'Your inbox',done:false,intake:'Inbox intake complete.'}
+  ];
+  const stored=id=>{try{return JSON.parse(localStorage.getItem('alford-decision-'+id))}catch(e){return null}};
+  const isDone=s=>!!(s.done||stored(s.id));
+  const resultOf=s=>{const st=stored(s.id);return (st&&st.choice&&s.id==='voice')?st.choice:(s.result||(st?'Answers sent':''))};
+  const activeId=()=>{const s=STEPS.find(x=>!isDone(x));return s?s.id:STEPS[STEPS.length-1].id};
+  const nav=document.getElementById('steps');
+  function renderSteps(cur){
+    nav.innerHTML='';
+    STEPS.forEach(s=>{
+      const d=isDone(s),now=!d&&s.id===activeId();
+      const b=document.createElement('button');b.type='button';b.className='stp '+(d?'done':now?'now':'');
+      if(s.id===cur)b.setAttribute('aria-current','step');
+      b.innerHTML=`<span class="lab">${s.n} · ${d?'Complete':now?'Now':'Next'}</span><h3>${s.title}</h3><p>${d?resultOf(s):'Ready for you'}</p>`;
+      b.onclick=()=>show(s.id,true);
+      nav.appendChild(b);
+    });
+    const soon=document.createElement('div');soon.className='stp soon';
+    soon.innerHTML=`<span class="lab">0${STEPS.length+1} · Coming</span><h3>More as we build</h3><p>New steps appear here.</p>`;
+    nav.appendChild(soon);
+  }
+  function show(id,scroll){
+    document.querySelectorAll('.step').forEach(x=>x.hidden=x.id!==id);
+    renderSteps(id);
+    history.replaceState(null,'','#'+id);
+    if(scroll)document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  // ---- Completion pop-up
+  const modal=document.getElementById('modal'),mNext=document.getElementById('modal-next'),mStay=document.getElementById('modal-stay');
+  let mFrom=null,mTo=null;
+  function openModal(s){
+    const nx=STEPS[STEPS.indexOf(s)+1];if(!nx)return;
+    mFrom=s;mTo=nx;
+    document.getElementById('modal-lab').innerHTML=`<b>Step ${s.n}</b> · Complete`;
+    document.getElementById('modal-h').textContent=s.intake;
+    document.getElementById('modal-p').textContent=(s.id==='voice'?`You chose ${resultOf(s)}. `:'')+'Move to the next step.';
+    mNext.textContent=`Next: ${nx.title}`;
+    mStay.textContent=`Review ${s.title.toLowerCase()}`;
+    modal.hidden=false;mNext.focus();
+  }
+  function closeModal(go){modal.hidden=true;show(go.id,true)}
+  mNext.onclick=()=>closeModal(mTo);
+  mStay.onclick=()=>closeModal(mFrom);
+  modal.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal(mFrom);if(e.key==='Tab'){e.preventDefault();(document.activeElement===mNext?mStay:mNext).focus()}});
+
+  // ---- Voice step, once it is complete
+  function voiceState(){
+    const s=STEPS[0];if(!isDone(s))return;
+    const v=VOICES.find(x=>x.name===resultOf(s));
+    if(v){recorded=v.id;if(!chosen)setChosen(v.id)}
+    document.getElementById('voice-banner').hidden=false;
+    document.getElementById('voice-banner-t').textContent=`Complete. You chose ${resultOf(s)}. We will tune it on your PC and play you the final version before Alford goes live.`;
+    submit.textContent='Update my choice';update();
+  }
+
+  // ---- Email intake
+  const EF=document.getElementById('email-form'),ES=document.getElementById('email-submit'),EST=document.getElementById('email-status'),DRAFT='alford-draft-email';
+  function answers(){
+    const a={};
+    EF.querySelectorAll('fieldset.q').forEach(f=>{
+      const t=f.querySelector('textarea');
+      const v=t?t.value.trim():[...f.querySelectorAll('input:checked')].map(i=>i.value).join(', ');
+      if(v)a[f.dataset.q]=v;
+    });
+    return a;
+  }
+  function raw(){const o={};new FormData(EF).forEach((v,k)=>{v=String(v).trim();if(v)(o[k]=o[k]||[]).push(v)});return o}
+  function eupdate(save){
+    const n=Object.keys(answers()).length,total=EF.querySelectorAll('fieldset.q').length;
+    ES.disabled=!n;
+    EST.textContent=n?`${n} of ${total} answered. Send whenever you are ready.`:'Answer anything above to continue.';
+    if(save)localStorage.setItem(DRAFT,JSON.stringify(raw()));
+  }
+  try{const d=JSON.parse(localStorage.getItem(DRAFT)||'{}');Object.keys(d).forEach(k=>EF.querySelectorAll(`[name="${k}"]`).forEach(el=>{if(el.type==='checkbox'||el.type==='radio')el.checked=d[k].includes(el.value);else el.value=d[k][0]||''}))}catch(e){}
+  EF.addEventListener('input',()=>eupdate(true));EF.addEventListener('change',()=>eupdate(true));
+  function emailState(){
+    if(!isDone(STEPS[1]))return;
+    document.getElementById('email-banner').hidden=false;
+    document.getElementById('email-done').classList.add('show');
+    ES.textContent='Send an update';
+  }
+  EF.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const payload={decision:'email-intake',choice:'Inbox answers',answers:answers(),at:new Date().toISOString()};
+    ES.disabled=true;ES.textContent='Sending...';
+    let ok=false;
+    try{const r=await fetch('/api/decision',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});ok=r.ok}catch(e){}
+    localStorage.setItem('alford-decision-email',JSON.stringify(payload));
+    document.getElementById('email-done-msg').textContent=ok?'Your answers are in. We will build the email desk around them and show you how it sorts a test inbox before it ever touches yours.':'Saved on this device. (Demo mode: the send to Jessi works once the page is live.)';
+    emailState();ES.textContent='Sent';renderSteps('email');
+    const nx=STEPS[2];if(nx&&!isDone(nx))setTimeout(()=>openModal(STEPS[1]),900);
+    else document.getElementById('email-done').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  // ---- Start: open the step Todd needs. If one was just finished, say so first.
+  function start(){
+    voiceState();emailState();eupdate(false);
+    const h=location.hash.slice(1);
+    if(STEPS.some(s=>s.id===h)){show(h);return}
+    const i=STEPS.findIndex(s=>s.id===activeId());
+    if(i>0&&!isDone(STEPS[i])){show(STEPS[i-1].id);openModal(STEPS[i-1])}
+    else show(STEPS[i].id);
+  }
+  ready=true;if(unlocked)start();
 })();
 </script>
 </body>

@@ -11,3 +11,12 @@ Alford is Todd's home AI assistant. This repo holds the private decision page To
 Hardware: 64 GB GPU memory across two GPUs, 2 TB SSD, Synology NAS with 24 TB.
 
 Reference: `../ToddAI-Pitch-Reference.pdf` (the Todd AI breakdown from November 25, 2026).
+
+## Steps (one link, new intake over time)
+
+The page is a series of steps. Todd opens the same link with the same code; the first unfinished step is where he lands. If the step before it is complete, a pop-up says so and its Next button takes him on.
+
+- Steps live in the `STEPS` list near the bottom of `public/index.html`. Each step is a `<section class="step" id="...">` with the same `id`.
+- To close a step for every device, set `done:true` (and `result`, for the voice) in `STEPS`, then push. A step Todd submits also counts as done on his own device right away.
+- To add a step: add a `<section class="step" id="new-id" hidden>` and a matching entry in `STEPS`. Intake steps send `{decision, answers:{question: answer}}` to `/api/decision`, which emails them to `DECISION_TO`.
+- Direct links: `/#voice`, `/#email`.
